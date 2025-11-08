@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Information - PGuru</title>
+  <link rel="stylesheet" href="information.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">PGuru</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="verifiedpg.html">Verified PG Owners</a></li>
+        <li><a href="information.html" class="active">Guides and Tips</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="background: url('https://images.unsplash.com/photo-1580584120170-989d24340e86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080') center/cover no-repeat;">
+    <div class="overlay">
+      <div class="hero-content">
+        <h1 class="animated-text">Everything You Need to Know</h1>
+        <p class="hero-sub">Guides, tips, and information to find the perfect PG experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Information Content -->
+  <section style="padding:50px 20px; max-width:1000px; margin:auto;">
+    <h2 style="color:#1e5091; margin-bottom:30px; text-align:center;">Guides & Tips</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center;">
+      <div style="background: rgba(43, 103, 119, 0.85); padding:20px; border-radius:12px; width:300px; color:white; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
+        <h3>Choosing the Right PG</h3>
+        <p>Learn how to select a PG that fits your budget, location, and lifestyle.</p>
+      </div>
+      <div style="background: rgba(82, 171, 152, 0.85); padding:20px; border-radius:12px; width:300px; color:white; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
+        <h3>Safety & Security</h3>
+        <p>Important safety tips to ensure a secure stay at any PG.</p>
+      </div>
+      <div style="background: rgba(29, 53, 87, 0.85); padding:20px; border-radius:12px; width:300px; color:white; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
+        <h3>Budgeting & Expenses</h3>
+        <p>Plan your finances wisely for an affordable and comfortable PG experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2025 PGuru. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Typewriter Script -->
+  <script>
+    const phrases = [
+      "Everything You Need to Know",
+      "Guides & Tips for Students",
+      "Your PG Journey Simplified"
+    ];
+
+    const textElement = document.querySelector(".animated-text");
+    let phraseIndex = 0;
+    let letterIndex = 0;
+    let isDeleting = false;
+
+    function typeLoop() {
+      const currentPhrase = phrases[phraseIndex];
+      const visibleText = isDeleting
+        ? currentPhrase.substring(0, letterIndex--)
+        : currentPhrase.substring(0, letterIndex++);
+
+      textElement.textContent = visibleText;
+
+      if (!isDeleting && letterIndex === currentPhrase.length + 1) {
+        isDeleting = true;
+        setTimeout(typeLoop, 1500);
+        return;
+      }
+
+      if (isDeleting && letterIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+      }
+
+      setTimeout(typeLoop, isDeleting ? 50 : 100);
+    }
+
+    typeLoop();
+  </script>
+
+</body>
+</html>

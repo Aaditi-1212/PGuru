@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - PGuru</title>
+  <link rel="stylesheet" href="login.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">PGuru</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="verifiedpg.html">Verified PG Owners</a></li>
+        <li><a href="information.html">Guides and Tips</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html" class="active" id="loginLink">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="background: url('https://images.unsplash.com/photo-1596495577886-d920f1f4f7a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080') center/cover no-repeat;">
+    <div class="overlay">
+      <div class="hero-content">
+        <h1 class="animated-text">Welcome Back</h1>
+        <p class="hero-sub">Login as a Student or PG Owner to continue.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login Form -->
+  <section style="padding:50px 20px; max-width:400px; margin:auto;">
+    <h2 style="text-align:center; margin-bottom:30px;">Login</h2>
+    <form id="loginForm" style="display:flex; flex-direction:column; gap:20px;">
+      <input id="username" type="text" placeholder="Username" required style="padding:12px; border-radius:8px; border:none; font-size:16px;">
+      <input type="password" placeholder="Password" required style="padding:12px; border-radius:8px; border:none; font-size:16px;">
+      <button type="submit" class="btn owner-btn">Login</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2025 PGuru. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Typewriter Script -->
+  <script>
+    const phrases = ["Welcome Back", "Login to Access", "Students & PG Owners"];
+    const textElement = document.querySelector(".animated-text");
+    let phraseIndex = 0, letterIndex = 0, isDeleting = false;
+
+    function typeLoop() {
+      const currentPhrase = phrases[phraseIndex];
+      const visibleText = isDeleting
+        ? currentPhrase.substring(0, letterIndex--)
+        : currentPhrase.substring(0, letterIndex++);
+      textElement.textContent = visibleText;
+
+      if (!isDeleting && letterIndex === currentPhrase.length + 1) {
+        isDeleting = true;
+        setTimeout(typeLoop, 1500);
+        return;
+      }
+      if (isDeleting && letterIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+      }
+      setTimeout(typeLoop, isDeleting ? 50 : 100);
+    }
+    typeLoop();
+  </script>
+
+  <!-- Login Logic Script -->
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const loginLink = document.getElementById("loginLink");
+
+    // If user already logged in, show their name
+    const loggedUser = localStorage.getItem("username");
+    if (loggedUser) {
+      loginLink.textContent = loggedUser;
+      loginLink.href = "#";
+      loginLink.classList.remove("active");
+    }
+
+    // Handle login form submission
+    loginForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      if (username) {
+        localStorage.setItem("username", username);
+        alert(`Welcome, ${username}!`);
+        window.location.href = "homepage.html"; // redirect after login
+      }
+    });
+  </script>
+
+</body>
+</html>

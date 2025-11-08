@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PGuru Registration</title>
+  <link rel="stylesheet" href="registration.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">PG<span class="logo-highlight">uru</span></div>
+    <ul class="nav-links">
+      <li><a href="homepage.html">Home</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Registration Container -->
+  <div class="register-container">
+    <h2>Create Your Account</h2>
+    <p class="subtitle">Register as a Student or PG Owner to get started</p>
+
+    <div class="role-toggle">
+      <button id="studentBtn" class="active">Student</button>
+      <button id="ownerBtn">PG Owner</button>
+    </div>
+
+    <form id="registerForm" novalidate>
+      <div class="input-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" placeholder="Enter your full name" required />
+        <small class="error" id="nameError"></small>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="e.g. user@example.com" required />
+        <small class="error" id="emailError"></small>
+      </div>
+
+      <div class="input-group" id="studentField">
+        <label for="college">College Name</label>
+        <input type="text" id="college" placeholder="Enter your college name" />
+      </div>
+
+      <div class="input-group hidden" id="ownerField">
+        <label for="pgname">PG/Property Name</label>
+        <input type="text" id="pgname" placeholder="Enter your PG or property name" />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" placeholder="Enter password" required />
+          <span class="toggle-password" id="togglePassword">👁️</span>
+        </div>
+        <small class="error" id="passwordError"></small>
+      </div>
+
+      <div class="input-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Re-enter password" required />
+        <small class="error" id="confirmPasswordError"></small>
+      </div>
+
+      <button type="submit" class="btn-register">Register</button>
+    </form>
+  </div>
+
+  <script>
+    const studentBtn = document.getElementById('studentBtn');
+    const ownerBtn = document.getElementById('ownerBtn');
+    const studentField = document.getElementById('studentField');
+    const ownerField = document.getElementById('ownerField');
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+
+    studentBtn.addEventListener('click', () => {
+      studentBtn.classList.add('active');
+      ownerBtn.classList.remove('active');
+      studentField.classList.remove('hidden');
+      ownerField.classList.add('hidden');
+    });
+
+    ownerBtn.addEventListener('click', () => {
+      ownerBtn.classList.add('active');
+      studentBtn.classList.remove('active');
+      ownerField.classList.remove('hidden');
+      studentField.classList.add('hidden');
+    });
+
+    togglePassword.addEventListener('click', () => {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      togglePassword.textContent = type === 'password' ? '👁️' : '🙈';
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('fullname');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+      const confirmPassword = document.getElementById('confirmPassword');
+
+      let valid = true;
+
+      // Reset errors
+      document.querySelectorAll('.error').forEach(err => err.textContent = '');
+
+      if (name.value.trim().length < 3) {
+        document.getElementById('nameError').textContent = 'Name must be at least 3 characters.';
+        valid = false;
+      }
+
+      // Better email regex — allows dots, plus signs, etc.
+	const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+	if (!emailPattern.test(email.value.trim()))
+	{
+ 	 document.getElementById('emailError').textContent = 'Enter a valid email address.';
+ 	 valid = false;
+	}
+
+
+      if (password.value.length < 6) {
+        document.getElementById('passwordError').textContent = 'Password must be at least 6 characters.';
+        valid = false;
+      }
+
+      if (password.value !== confirmPassword.value) {
+        document.getElementById('confirmPasswordError').textContent = 'Passwords do not match.';
+        valid = false;
+      }
+
+      if (valid) {
+        alert('Registration successful!');
+        this.reset();
+      }
+    });
+  </script>
+</body>
+</html>

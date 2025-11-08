@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PG Owner Login</title>
+  <link rel="stylesheet" href="stylepglogin.css" />
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>🏠 PG Owner Login</h2>
+    <form id="ownerLoginForm" novalidate>
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="e.g. owner@example.com" required />
+        <small class="error" id="emailError"></small>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" placeholder="Enter your password" required />
+          <span class="toggle-password" id="togglePassword">👁️</span>
+        </div>
+        <small class="error" id="passwordError"></small>
+      </div>
+
+      <button type="submit" class="btn-login">Login</button>
+
+      <div class="options">
+        <p>Don’t have an account? <a href="registration.html">Register</a></p>
+        <p><a href="#">Forgot Password?</a></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Show/hide password toggle
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+
+    togglePassword.addEventListener('click', () => {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      togglePassword.textContent = type === 'password' ? '👁️' : '🙈';
+    });
+
+    // Form validation
+    document.getElementById('ownerLoginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email');
+      const password = passwordInput;
+      const emailError = document.getElementById('emailError');
+      const passwordError = document.getElementById('passwordError');
+
+      let isValid = true;
+
+      // Reset errors
+      emailError.style.display = 'none';
+      passwordError.style.display = 'none';
+
+      // Email validation
+      if (!validateEmail(email.value)) {
+        emailError.textContent = 'Please enter a valid email address.';
+        emailError.style.display = 'block';
+        isValid = false;
+      }
+
+      // Password validation
+      if (password.value.trim().length < 6) {
+        passwordError.textContent = 'Password must be at least 6 characters.';
+        passwordError.style.display = 'block';
+        isValid = false;
+      }
+
+      if (isValid) {
+        alert('Owner login successful');
+        // Normally you would send data to a backend server
+        this.reset();
+      }
+    });
+
+    function validateEmail(email) {
+      const re = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+      return re.test(String(email).toLowerCase());
+    }
+  </script>
+
+</body>
+</html>
